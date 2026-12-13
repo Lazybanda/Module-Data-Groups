@@ -33,3 +33,12 @@ It should return:
    'CA': 'CAD'
  }
 */
+test("returns the updated lookUp obj", () => {
+  const currentOutput = createLookup([
+    ["US", "USD"],
+    ["CA", "CAD"],
+  ]);
+  const targetOutput = { US: "USD", CA: "CAD" };
+
+  expect(currentOutput).toEqual(targetOutput);
+});
