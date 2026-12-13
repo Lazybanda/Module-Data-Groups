@@ -19,6 +19,9 @@
 function pickFromArray(choices) {
   return choices[Math.floor(Math.random() * choices.length)];
 }
+const quoteEl = document.getElementById("quote");
+const authorEl = document.getElementById("author");
+const btnEl = document.getElementById("new-quote");
 
 // A list of quotes you can use in your app.
 // DO NOT modify this array, otherwise the tests may break!
@@ -491,3 +494,15 @@ const quotes = [
 ];
 
 // call pickFromArray with the quotes array to check you get a random quote
+
+quoteEl.innerText = quotes[2].quote;
+authorEl.innerText = quotes[2].author;
+
+btnEl.addEventListener("click", () => {
+  const selectedQuote = pickFromArray(quotes);
+
+  quoteEl.textContent = selectedQuote.quote;
+  authorEl.textContent = selectedQuote.author;
+});
+
+// Test 2 is not passing for some reason

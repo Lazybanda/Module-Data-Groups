@@ -12,32 +12,46 @@ We have set things up already so that this file can see your function from the o
 
 const findMax = require("./max.js");
 
+test(`returns the findMax for []`, () =>
+  expect(findMax([])).toEqual(-Infinity));
 // Given an empty array
 // When passed to the max function
 // Then it should return -Infinity
 // Delete this test.todo and replace it with a test.
-test.todo("given an empty array, returns -Infinity");
 
+test(`returns the findMax for [5]`, () => expect(findMax([5])).toEqual(5));
 // Given an array with one number
 // When passed to the max function
 // Then it should return that number
 
+test(`returns the findMax for [5, -1, -9, 0, 20, -22, 36]`, () =>
+  expect(findMax([5, -1, -9, 0, 20, -22, 36])).toEqual(36));
 // Given an array with both positive and negative numbers
 // When passed to the max function
 // Then it should return the largest number overall
 
+test(`returns the findMax for [-5, -1, -9, -20, -22, -36]`, () =>
+  expect(findMax([-5, -1, -9, -20, -22, -36])).toEqual(-1));
 // Given an array with just negative numbers
 // When passed to the max function
 // Then it should return the closest one to zero
 
+test(`returns the findMax for [5.5, 5.55, 5.556]`, () =>
+  expect(findMax([5.5, 5.55, 5.556])).toEqual(5.556));
 // Given an array with decimal numbers
 // When passed to the max function
 // Then it should return the largest decimal number
 
+test(`returns the findMax for [6, 59, 66, "oussama", "bubu"]`, () =>
+  expect(findMax([6, 59, 66, "oussama", "bubu"])).toEqual(66));
 // Given an array with non-number values
 // When passed to the max function
 // Then it should return the max and ignore non-numeric values
 
+test(`returns the findMax for [6, 59, 66, "oussama", "bubu"]`, () =>
+  expect(findMax(["jjjjjj", "oussama", "bubu"])).toEqual(
+    "No numbers in the current list"
+  ));
 // Given an array with only non-number values
 // When passed to the max function
 // Then it should return the least surprising value given how it behaves for all other inputs

@@ -3,12 +3,13 @@ function parseQueryString(queryString) {
   if (queryString.length === 0) {
     return queryParams;
   }
-  const keyValuePairs = queryString.split("&");
-
-  for (const pair of keyValuePairs) {
-    const [key, value] = pair.split("=");
-    queryParams[key] = value;
-  }
+  const indexOfEqual = queryString.indexOf("=");
+  //console.log(indexOfEqual);
+  const key = queryString.slice(0, indexOfEqual);
+  const value = queryString.slice(indexOfEqual + 1);
+  //console.log(key)
+  //console.log(value)
+  queryParams[key] = value;
 
   return queryParams;
 }
